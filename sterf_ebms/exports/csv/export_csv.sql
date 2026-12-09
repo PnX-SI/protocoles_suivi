@@ -1031,9 +1031,9 @@ CROSS JOIN LATERAL (
 CROSS JOIN LATERAL (
     SELECT (
         (SELECT n_mnemonique FROM hab_n1 WHERE id_nomenclature = (tsg_.data->'habitat_main_1')::int)
-        || (SELECT n_mnemonique FROM hab_n2 WHERE n_label = (tsg_.data->>'habitat_main_2')::text)
-        || COALESCE((SELECT n_mnemonique FROM hab_n3 WHERE n_label = (tsg_.data->>'habitat_main_3')::text), '')
-        || COALESCE((SELECT n_mnemonique FROM hab_n4 WHERE n_label = (tsg_.data->>'habitat_main_4')::text), '')
+        || (SELECT n_mnemonique FROM hab_n2 WHERE n_label = (tsg_.data->>'habitat_main_2')::text LIMIT 1)
+        || COALESCE((SELECT n_mnemonique FROM hab_n3 WHERE n_label = (tsg_.data->>'habitat_main_3')::text LIMIT 1), '')
+        || COALESCE((SELECT n_mnemonique FROM hab_n4 WHERE n_label = (tsg_.data->>'habitat_main_4')::text LIMIT 1), '')
     ) AS "habitat"
     FROM gn_monitoring.t_sites_groups tsg_
     WHERE tsg_.id_sites_group = tsg.id_sites_group
@@ -1042,9 +1042,9 @@ CROSS JOIN LATERAL (
 CROSS JOIN LATERAL (
     SELECT (
         (SELECT n_mnemonique FROM hab_n1 WHERE id_nomenclature = (tsg_.data->>'habitat_secondary_1')::int)
-        || (SELECT n_mnemonique FROM hab_n2 WHERE n_label = (tsg_.data->>'habitat_secondary_2')::text)
-        || COALESCE((SELECT n_mnemonique FROM hab_n3 WHERE n_label = (tsg_.data->>'habitat_secondary_3')::text), '')
-        || COALESCE((SELECT n_mnemonique FROM hab_n4 WHERE n_label = (tsg_.data->>'habitat_secondary_4')::text), '')
+        || (SELECT n_mnemonique FROM hab_n2 WHERE n_label = (tsg_.data->>'habitat_secondary_2')::text LIMIT 1)
+        || COALESCE((SELECT n_mnemonique FROM hab_n3 WHERE n_label = (tsg_.data->>'habitat_secondary_3')::text LIMIT 1), '')
+        || COALESCE((SELECT n_mnemonique FROM hab_n4 WHERE n_label = (tsg_.data->>'habitat_secondary_4')::text LIMIT 1), '')
     ) AS "habitat"
     FROM gn_monitoring.t_sites_groups tsg_
     WHERE tsg_.id_sites_group = tsg.id_sites_group
@@ -1174,9 +1174,9 @@ JOIN ref_nomenclatures.t_nomenclatures tn ON tn.id_nomenclature = cst.id_type_si
 CROSS JOIN LATERAL (
     SELECT (
         (SELECT n_mnemonique FROM hab_n1 WHERE id_nomenclature = (tsc_.data->>'habitat_main_1')::int)
-        || (SELECT n_mnemonique FROM hab_n2 WHERE n_label = (tsc_.data->>'habitat_main_2')::text)
-        || COALESCE((SELECT n_mnemonique FROM hab_n3 WHERE n_label = (tsc_.data->>'habitat_main_3')::text), '')
-        || COALESCE((SELECT n_mnemonique FROM hab_n4 WHERE n_label = (tsc_.data->>'habitat_main_4')::text), '')
+        || (SELECT n_mnemonique FROM hab_n2 WHERE n_label = (tsc_.data->>'habitat_main_2')::text LIMIT 1)
+        || COALESCE((SELECT n_mnemonique FROM hab_n3 WHERE n_label = (tsc_.data->>'habitat_main_3')::text LIMIT 1), '')
+        || COALESCE((SELECT n_mnemonique FROM hab_n4 WHERE n_label = (tsc_.data->>'habitat_main_4')::text LIMIT 1), '')
     ) AS "habitat"
     FROM gn_monitoring.t_base_sites tbs_
     LEFT JOIN gn_monitoring.t_site_complements tsc_ USING (id_base_site)
@@ -1186,9 +1186,9 @@ CROSS JOIN LATERAL (
 CROSS JOIN LATERAL (
     SELECT (
         (SELECT n_mnemonique FROM hab_n1 WHERE id_nomenclature = (tsc_.data->>'habitat_secondary_1')::int)
-        || (SELECT n_mnemonique FROM hab_n2 WHERE n_label = (tsc_.data->>'habitat_secondary_2')::text)
-        || COALESCE((SELECT n_mnemonique FROM hab_n3 WHERE n_label = (tsc_.data->>'habitat_secondary_3')::text), '')
-        || COALESCE((SELECT n_mnemonique FROM hab_n4 WHERE n_label = (tsc_.data->>'habitat_secondary_4')::text), '')
+        || (SELECT n_mnemonique FROM hab_n2 WHERE n_label = (tsc_.data->>'habitat_secondary_2')::text LIMIT 1)
+        || COALESCE((SELECT n_mnemonique FROM hab_n3 WHERE n_label = (tsc_.data->>'habitat_secondary_3')::text LIMIT 1), '')
+        || COALESCE((SELECT n_mnemonique FROM hab_n4 WHERE n_label = (tsc_.data->>'habitat_secondary_4')::text LIMIT 1), '')
     ) AS "habitat"
     FROM gn_monitoring.t_base_sites tbs_
     LEFT JOIN gn_monitoring.t_site_complements tsc_ USING (id_base_site)
